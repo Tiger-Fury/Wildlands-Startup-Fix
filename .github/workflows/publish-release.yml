@@ -1,0 +1,49 @@
+name: Publish v1.0.0 release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-wildlands-v1
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_NOTES: |
+        Standalone Windows startup workaround for Ghost Recon Wildlands.
+
+        Temporarily enables Efficiency Mode during startup, then restores the game's original CPU scheduling and priority after 60 seconds.
+
+        The ZIP contains the executable, shortcut installer, C# source, Build.cmd, and full usage/build instructions. No Python or PowerShell is required to run the launcher.
+
+        Tested on the author's Windows 11 / Intel i9-14900KF system. The current build expects the default Ubisoft installation path; see the README for details and limitations.
+    steps:
+      - name: Download and verify the committed bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/contents/downloads/Wildlands-Startup-Fix-v1.0.0.zip?ref=$GITHUB_SHA" --jq .content | base64 --decode > Wildlands-Startup-Fix-v1.0.0.zip
+          gh api "repos/$GITHUB_REPOSITORY/contents/downloads/SHA256SUMS.txt?ref=$GITHUB_SHA" --jq .content | base64 --decode > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+      - name: Publish release and upload assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$RELEASE_NOTES" > release-notes.md
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 Wildlands-Startup-Fix-v1.0.0.zip SHA256SUMS.txt --clobber
+          else
+            gh release create v1.0.0 Wildlands-Startup-Fix-v1.0.0.zip SHA256SUMS.txt --target "$GITHUB_SHA" --title "Wildlands Startup Fix v1.0.0" --notes-file release-notes.md
+          fi
