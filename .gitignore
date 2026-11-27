@@ -1,0 +1,7 @@
+# Local build output and runtime logs; the ready-to-use ZIP is tracked.
+*.exe
+*.pdb
+*.log
+bin/
+obj/
+.vs/
