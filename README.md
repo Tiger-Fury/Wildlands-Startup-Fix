@@ -49,9 +49,9 @@ The 60-second period is a timer, **not menu detection**. The helper does not sta
 
 ## Results and limitations
 
-During testing on the author's i9-14900KF system, the game went from a prolonged splash-screen delay to reaching the menu quickly. This is a workaround that helped that setup, not a guaranteed solution for every loading problem.
+During testing on my i9-14900KF system, the game went from a prolonged splash-screen delay to reaching the menu quickly. This is a workaround that helped that setup, not a guaranteed solution for every loading problem.
 
-DXVK and an Aurora Vulkan overlay were present during investigation. The successful native DirectX test used the game without those DXVK files, and the Aurora Vulkan layer was not loaded. **This launcher does not remove mods, DXVK, trainers, or overlays.**
+**This launcher does not remove or include mods, DXVK, trainers, or overlays.**
 
 Do not forcibly terminate the helper during its 60-second startup period. Its normal completion and handled-error paths attempt to restore the saved settings. If the helper is forcibly stopped, close Wildlands to reset the process settings before relaunching.
 
