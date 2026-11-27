@@ -6,7 +6,9 @@ Temporarily applies Windows Efficiency Mode during startup, then restores the ga
 
 ## Download
 
-**[Download Wildlands Startup Fix v1.0.0](https://github.com/Tiger-Fury/Wildlands-Startup-Fix/raw/refs/heads/main/downloads/Wildlands-Startup-Fix-v1.0.0.zip)**
+**[Download Wildlands Startup Fix v1.0.0](https://github.com/Tiger-Fury/Wildlands-Startup-Fix/releases/download/v1.0.0/Wildlands-Startup-Fix-v1.0.0.zip)**
+
+[Release notes and assets](https://github.com/Tiger-Fury/Wildlands-Startup-Fix/releases/tag/v1.0.0) · [SHA-256 checksum](https://github.com/Tiger-Fury/Wildlands-Startup-Fix/releases/download/v1.0.0/SHA256SUMS.txt)
 
 The ZIP includes the executable, optional desktop shortcut installer, C# source, build script, and these instructions. Extract the ZIP before running anything.
 
