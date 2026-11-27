@@ -1,5 +1,7 @@
 # Ghost Recon Wildlands Startup Fix
 
+![Ghost Recon Wildlands squad beside a lake](assets/wildlands-screenshot.jpg)
+
 A standalone Windows launcher by **Tiger Fury** for the long splash-screen delay in **Tom Clancy's Ghost Recon Wildlands**.
 
 Temporarily applies Windows Efficiency Mode during startup, then restores the game's original CPU power scheduling and process priority. No Python or PowerShell is needed to run it.
